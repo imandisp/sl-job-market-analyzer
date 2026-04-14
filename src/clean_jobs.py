@@ -13,6 +13,10 @@ def main():
 
     df = pd.read_csv(in_file)
 
+    wanted = ["software", "developer", "engineer", "qa", "data", "devops", "machine learning"]
+
+    df = df[df["title"].str.lower().apply(lambda x: any(word in x for word in wanted))]
+
     df["title"] = df["title"].fillna("").str.strip()
     df["company"] = df["company"].fillna("").str.strip()
     df["location"] = df["location"].fillna("Unknown").str.strip()
